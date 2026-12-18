@@ -73,15 +73,17 @@ footer .nav button{font-size:20px;line-height:1}
 .inset figcaption{position:absolute;bottom:7%;left:0;right:0;text-align:center;font-size:13px}
 
 /* text page — like the portfolio's right-hand column */
-.text{aspect-ratio:.68;padding:5.5vh 4.2vh 4vh;overflow-y:auto;scrollbar-width:none}
-.text::-webkit-scrollbar{display:none}
-.text{overscroll-behavior:contain}
-.text.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 9vh),transparent);mask-image:linear-gradient(#000 calc(100% - 9vh),transparent)}
+.text{aspect-ratio:.68;padding:5.5vh 4.2vh 4vh;display:flex;flex-direction:column;overflow:hidden}
+/* title and facts stay put; only the description scrolls */
+.text .tb{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.text .tb::-webkit-scrollbar{display:none}
+.text .tb.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 7vh),transparent);mask-image:linear-gradient(#000 calc(100% - 7vh),transparent)}
+.text p.b .mh{display:block;font-size:clamp(15px,2vh,20px);text-align:left}
 .text h2{font-size:clamp(30px,5.4vh,54px);font-weight:400;line-height:.95;text-transform:uppercase;letter-spacing:.01em}
 .text .loc{font-size:clamp(16px,2.2vh,22px);margin-top:.25em}
-.text .meta{margin:4.5vh 0 7vh;font-size:clamp(15px,2vh,20px);line-height:1.55}
+.text .meta{margin:4vh 0 4.5vh;font-size:clamp(15px,2vh,20px);line-height:1.55}
 .text p.b a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.text p.b{font-size:clamp(14px,1.78vh,17px);line-height:1.5;text-align:justify;hyphens:auto;margin-bottom:1.5em}
+.text p.b{font-size:clamp(13.5px,1.7vh,16.5px);line-height:1.48;text-align:justify;hyphens:auto;margin-bottom:1.5em}
 
 /* cover */
 .cover{aspect-ratio:1.05;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 9vh 0}
@@ -145,7 +147,8 @@ footer .nav a.on{font-weight:500}
   .p{width:100%;height:auto;margin:0!important}
   .img img{height:auto}
   .img{aspect-ratio:auto!important}
-  .text{aspect-ratio:auto;padding:40px var(--m) 24px;overflow:visible}
+  .text{aspect-ratio:auto;padding:40px var(--m) 24px;overflow:visible;display:block}
+  .text .tb{overflow:visible}
   .text .meta{margin:24px 0 32px}
   .text p.b{font-size:16px}
   .inset,.inset.plan.big{aspect-ratio:.9}
@@ -245,12 +248,18 @@ const EARLIER_INTRO = {t:"Earlier work", loc:"With other offices, 2020–2025", 
 
 const ABOUT = {t:"Between", loc:"Berlin/Cairo", meta:[["Practice","Identity/Space/Object"],["Studios","Berlin/Cairo"],["Founded","2026"]], body:[
   "bēyn, from the Arabic بين, between, is a multidisciplinary design practice working across identity, space and object.",
-  "Shaped by Egyptian roots and an upbringing in Cairo, alongside years of professional and personal life in Berlin, the studio moves between two cities, between disciplines and between scales: from a visual identity to a house, from an interior to the objects you touch."]};
+  "<span class=\"mh\">Manifesto</span>",
+  "We work between. Between Berlin and Cairo, between disciplines, between scales.",
+  "A brand, a room and an object are not separate problems. They are one design language, read at different distances: the graphic, the spatial and the physical.",
+  "We move from the identity of a brand to the space it lives in, from the interior to the things you touch, and keep the same care at every scale.",
+  "Two cultures, one practice. Egyptian roots and years in Berlin meet in the work, not as a style but as a way of looking.",
+  "We make few things, and make them well: unique pieces, small editions, spaces built to last.",
+  "bēyn is about what happens between: between ideas and forms, cultures and contexts, disciplines and scales."]};
 
 /* ---------- builders ---------- */
 const lock = (s="") => `<span class="lock" ${s}><span class="w">bēyn</span><span class="st"><span>Identity</span><span>/Space</span><span>/Object</span></span></span>`;
 const textPage = d => `<section class="p text"><h2${d.t.startsWith("bēyn")?' class="lc"':""}>${d.t}</h2><p class="loc">${d.loc}</p>
-  <div class="meta">${d.meta.map(([k,v])=>`<div>${k}<span class="g">__</span>${v}</div>`).join("")}</div>${d.body.map(b=>`<p class="b">${b}</p>`).join("")}</section>`;
+  <div class="meta">${d.meta.map(([k,v])=>`<div>${k}<span class="g">__</span>${v}</div>`).join("")}</div><div class="tb">${d.body.map(b=>`<p class="b">${b}</p>`).join("")}</div></section>`;
 function page(pg, proj){
   const [kind,key,cap] = pg;
   if(kind==="TEXT") return textPage(proj.text);
@@ -315,14 +324,14 @@ const isBook = () => getComputedStyle(book).position==="fixed";
 book.addEventListener("wheel",e=>{ if(!isBook())return;
   if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){
     /* over a text page that is longer than the screen: scroll the text first, then turn the page */
-    const tx=e.target.closest(".text");
+    const tx=e.target.closest(".tb");
     if(tx && tx.scrollHeight>tx.clientHeight+2){
       const atEnd = e.deltaY>0 ? tx.scrollTop+tx.clientHeight>=tx.scrollHeight-2 : tx.scrollTop<=0;
       if(!atEnd) return;
     }
     e.preventDefault(); book.scrollLeft += e.deltaY*1.1}},{passive:false});
 /* a soft fade at the foot of text that continues below */
-function textFades(){document.querySelectorAll(".book .text").forEach(t=>{
+function textFades(){document.querySelectorAll(".book .text .tb").forEach(t=>{
   const f=()=>t.classList.toggle("more", isBook() && t.scrollTop+t.clientHeight < t.scrollHeight-4);
   if(!t.dataset.fade){t.dataset.fade=1; t.addEventListener("scroll",f,{passive:true});} f();});}
 new MutationObserver(textFades).observe(book,{childList:true}); addEventListener("resize",textFades);
