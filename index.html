@@ -78,7 +78,10 @@ footer .nav button{font-size:20px;line-height:1}
 .text .tb{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
 .text .tb::-webkit-scrollbar{display:none}
 .text .tb.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 7vh),transparent);mask-image:linear-gradient(#000 calc(100% - 7vh),transparent)}
-.text p.b .mh{display:block;font-size:clamp(15px,2vh,20px);text-align:left}
+/* studio text: one compact block resting at the foot of the page */
+.text.about .tb{display:flex;flex-direction:column;justify-content:flex-end}
+.text.about p.b{margin-bottom:.45em}
+.text.about p.b:first-child{margin-bottom:1.4em}
 .text h2{font-size:clamp(30px,5.4vh,54px);font-weight:400;line-height:.95;text-transform:uppercase;letter-spacing:.01em}
 .text .loc{font-size:clamp(16px,2.2vh,22px);margin-top:.25em}
 .text .meta{margin:4vh 0 4.5vh;font-size:clamp(15px,2vh,20px);line-height:1.55}
@@ -248,7 +251,6 @@ const EARLIER_INTRO = {t:"Earlier work", loc:"With other offices, 2020–2025", 
 
 const ABOUT = {t:"Between", loc:"Berlin/Cairo", meta:[["Practice","Identity/Space/Object"],["Studios","Berlin/Cairo"],["Founded","2026"]], body:[
   "bēyn, from the Arabic بين, between, is a multidisciplinary design practice working across identity, space and object.",
-  "<span class=\"mh\">Manifesto</span>",
   "We work between. Between Berlin and Cairo, between disciplines, between scales.",
   "A brand, a room and an object are not separate problems. They are one design language, read at different distances: the graphic, the spatial and the physical.",
   "We move from the identity of a brand to the space it lives in, from the interior to the things you touch, and keep the same care at every scale.",
@@ -281,7 +283,7 @@ function build(){
   let h = `<section class="p cover" data-name="bēyn"><h1>Design studio</h1><p>Berlin/Cairo</p><p id="clock">--:--/--:--</p><span class="hint">scroll →</span></section>`;
   const list = earlier ? EARLIER : PROJECTS.filter(p=>!filter||p.c===filter);
   if(earlier) h += textPage(EARLIER_INTRO).replace('class="p text"','class="p text" data-name="Earlier work"');
-  else if(!filter) h += textPage(ABOUT).replace('class="p text"','class="p text" data-name="Studio"');
+  else if(!filter) h += textPage(ABOUT).replace('class="p text"','class="p text about" data-name="Studio"');
   list.forEach(p=>{
     const pgs=[...p.pages].sort((x,y)=>(y[0]==="TEXT")-(x[0]==="TEXT"));
     pgs.forEach((pg,k)=>{ h += page(pg,p).replace(/^<(\w+) class="p/,`<$1 data-name="${p.name}" class="p${k===0?" pstart":""}`) });
