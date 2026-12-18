@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bēyn — Identity/Space/Object</title>
+<meta name="description" content="bēyn is a design studio between Berlin and Cairo, working across identity, space and object.">
+<meta property="og:title" content="bēyn — Identity/Space/Object">
+<meta property="og:description" content="Design studio, Berlin/Cairo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://beyn-studio.com/">
+<meta property="og:image" content="https://beyn-studio.com/img/og.jpg">
+<link rel="canonical" href="https://beyn-studio.com/">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/alumni-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--paper:#fff;--ink:#000;--on-image:#fff;--m:40px;--head:92px;--foot:60px;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:"Alumni Sans","Arial Narrow",sans-serif;font-weight:300;letter-spacing:.04em;-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:#000;color:#fff}
+
+/* ---------- lockup ---------- */
+.lock{display:inline-flex;align-items:flex-end;gap:.18em;line-height:1;font-size:var(--s,48px)}
+.lock .w{font-weight:400;letter-spacing:0;line-height:.78}
+.lock .st{display:flex;flex-direction:column;font-weight:300;font-size:.27em;letter-spacing:.06em;line-height:1.02}
+
+/* ---------- frame ---------- */
+header{position:fixed;top:0;left:0;right:0;height:var(--head);display:flex;justify-content:space-between;align-items:flex-start;padding:28px var(--m) 0;background:var(--paper);z-index:5}
+.mark{font-size:44px;font-weight:400;line-height:.8;letter-spacing:0}
+.filter{display:flex;flex-direction:column;align-items:flex-start;font-size:17px;line-height:1.05;letter-spacing:.06em}
+.filter button{padding:0;text-align:left;transition:font-weight .2s}
+.filter button.on{font-weight:500}
+.filter button:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+footer{position:fixed;left:0;right:0;bottom:0;height:var(--foot);display:flex;justify-content:space-between;align-items:center;padding:0 var(--m);background:var(--paper);z-index:5;font-size:16px}
+footer .now{display:flex;gap:28px;align-items:baseline}
+footer .now b{font-weight:400;letter-spacing:.06em}
+.g{letter-spacing:-.12em;margin-right:.12em}
+.text h2.lc{text-transform:none}
+footer .nav{display:flex;gap:26px;align-items:baseline}
+footer .nav button{font-size:20px;line-height:1}
+
+/* ---------- the book ---------- */
+.book{position:fixed;top:var(--head);bottom:var(--foot);left:0;right:0;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;transition:opacity .35s}
+.book::-webkit-scrollbar{display:none}
+.book.fade{opacity:0}
+.p{flex:0 0 auto;height:100%;position:relative;overflow:hidden;background:var(--paper)}
+.p:first-child{margin-left:var(--m)}
+.p:last-child{margin-right:var(--m)}
+
+/* full-bleed image page */
+.img img{width:100%;height:100%;object-fit:cover;display:block}
+/* images never touch each other */
+.p.img + .p.img{margin-left:var(--m)}
+
+/* white page with an inset image */
+.inset{aspect-ratio:.74;display:grid;place-items:center}
+.inset img{height:76%;width:auto;max-width:82%;object-fit:cover;display:block}
+.inset.plan img{height:70%;object-fit:contain}
+.inset.plan.big{aspect-ratio:.9}
+.inset.plan.big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5vh}
+.inset.plan.big img{height:76%;max-width:90%;flex:0 0 auto}
+.inset.plan.big figcaption{position:static}
+
+/* white page with a compact grid of details — like the portfolio */
+.grid{aspect-ratio:.72;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.4vh;padding:9vh 6vh}
+.grid img{width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;display:block}
+.grid img.wide{grid-column:1/3}
+.inset figcaption{position:absolute;bottom:7%;left:0;right:0;text-align:center;font-size:13px}
+
+/* text page — like the portfolio's right-hand column */
+.text{aspect-ratio:.68;padding:5.5vh 4.2vh 4vh;overflow-y:auto;scrollbar-width:none}
+.text::-webkit-scrollbar{display:none}
+.text{overscroll-behavior:contain}
+.text.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 9vh),transparent);mask-image:linear-gradient(#000 calc(100% - 9vh),transparent)}
+.text h2{font-size:clamp(30px,5.4vh,54px);font-weight:400;line-height:.95;text-transform:uppercase;letter-spacing:.01em}
+.text .loc{font-size:clamp(16px,2.2vh,22px);margin-top:.25em}
+.text .meta{margin:4.5vh 0 7vh;font-size:clamp(15px,2vh,20px);line-height:1.55}
+.text p.b a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.text p.b{font-size:clamp(14px,1.78vh,17px);line-height:1.5;text-align:justify;hyphens:auto;margin-bottom:1.5em}
+
+/* cover */
+.cover{aspect-ratio:1.05;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 9vh 0}
+.cover h1{font-size:clamp(40px,7.2vh,76px);font-weight:400;line-height:1;letter-spacing:.05em}
+.cover p{font-size:clamp(17px,2.4vh,24px);line-height:1.3;font-variant-numeric:tabular-nums}
+.cover .hint{position:absolute;right:6%;bottom:9vh;font-size:15px}
+
+/* identity page */
+.ident{aspect-ratio:1;display:grid;place-items:center}
+.ident .lock{--s:clamp(80px,17vh,180px)}
+
+/* closing page */
+.end{aspect-ratio:1.1;display:flex;flex-direction:column;justify-content:space-between;padding:5.5vh 4.2vh 9vh 6vh}
+.end .mail{font-size:clamp(36px,7vh,72px);font-weight:400;line-height:1;letter-spacing:.02em}
+.end .mail:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+.end .cols{display:grid;grid-template-columns:1fr 1fr;gap:5vh;font-size:clamp(15px,2vh,19px);line-height:1.5}
+.end .cols b{font-weight:400;display:block;margin-bottom:.4em}
+
+.end .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.end .legal{font-size:clamp(13px,1.6vh,15px);letter-spacing:.06em}
+.end .legal a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+/* link to the earlier work */
+.toearlier{aspect-ratio:.8;display:flex;flex-direction:column;justify-content:space-between;padding:5.5vh 4.2vh 9vh;cursor:pointer}
+.toearlier .big{font-size:clamp(36px,7vh,72px);font-weight:400;line-height:1;letter-spacing:.01em}
+.toearlier:hover .big{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+.toearlier .small{font-size:clamp(15px,2vh,19px);line-height:1.5}
+footer .nav a.on{font-weight:500}
+/* a new project starts after a wide white pause, always with its text */
+.book .p.pstart{margin-left:max(16vw,180px)}
+
+/* device mock-ups: a scrolling website and a sliding app */
+.p.device{display:grid;place-items:center}
+.p.device.laptop{aspect-ratio:1.42}
+.p.device.phone{aspect-ratio:.86}
+.dev{position:relative;height:84%}
+.laptop .dev{aspect-ratio:1448/1086;height:auto;width:94%}
+.phone .dev{aspect-ratio:1122/1402}
+.dev>img.frame{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.dev .scr{position:absolute;overflow:hidden;z-index:1;background:#fff}
+.laptop .scr{left:15.539%;top:8.748%;width:68.923%;height:58.379%}
+.phone .scr{left:25.668%;top:8.417%;width:48.663%;height:84.736%;border-radius:9%/4.2%}
+.laptop .scr img{width:100%;display:block;animation:siteScroll 64s ease-in-out infinite alternate}
+@keyframes siteScroll{0%,4%{transform:translateY(0)}96%,100%{transform:translateY(-94.1851%)}}
+.phone .strip{display:flex;height:100%;width:700%;animation:appSlide 19.2s cubic-bezier(.6,0,.2,1) infinite}
+.phone .strip img{width:14.28571%;height:100%;object-fit:cover;object-position:top;display:block}
+@keyframes appSlide{0.00%,13.67%{transform:translateX(-0.0000%)} 16.67%,30.33%{transform:translateX(-14.2857%)} 33.33%,47.00%{transform:translateX(-28.5714%)} 50.00%,63.67%{transform:translateX(-42.8571%)} 66.67%,80.33%{transform:translateX(-57.1429%)} 83.33%,97.00%{transform:translateX(-71.4286%)} 100%{transform:translateX(-85.7143%)}}
+.dev:hover .scr img,.dev:hover .strip{animation-play-state:paused}
+.device figcaption{position:absolute;bottom:4%;left:0;right:0;text-align:center;font-size:13px}
+.empty{aspect-ratio:.9;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;line-height:1.4}
+
+.note{position:fixed;right:var(--m);bottom:calc(var(--foot) + 8px);z-index:6;font-size:11px;background:var(--paper);padding:3px 6px;display:none}
+
+/* ---------- phone: the book becomes a scroll ---------- */
+@media (max-width:899px), (max-height:520px){
+  :root{--m:18px;--head:76px}
+  body{overflow:auto}
+  header{position:sticky}
+  .mark{font-size:36px}.filter{font-size:15px}
+  footer{display:none}
+  .book{position:static;flex-direction:column;overflow:visible}
+  .p{width:100%;height:auto;margin:0!important}
+  .img img{height:auto}
+  .img{aspect-ratio:auto!important}
+  .text{aspect-ratio:auto;padding:40px var(--m) 24px;overflow:visible}
+  .text .meta{margin:24px 0 32px}
+  .text p.b{font-size:16px}
+  .inset,.inset.plan.big{aspect-ratio:.9}
+  .p.device.laptop,.p.device.phone{aspect-ratio:auto;padding:24px var(--m) 48px}
+  .laptop .dev{width:100%}
+  .phone .dev{height:auto;width:72%}
+  .book .p.pstart{margin-top:120px!important}
+  .grid{aspect-ratio:.8;padding:var(--m);gap:8px}
+  .p.img + .p.img{margin-top:var(--m)!important}
+  .cover{aspect-ratio:auto;min-height:calc(100svh - var(--head));padding:0 var(--m) 48px}
+  .cover .hint{right:var(--m);bottom:48px}
+  .ident{aspect-ratio:1.2}
+  .end{aspect-ratio:auto;padding:56px var(--m) 64px;gap:48px}
+  .end .cols{grid-template-columns:1fr}
+  .end .mail{font-size:clamp(28px,10.4vw,48px);white-space:nowrap}
+  .empty{aspect-ratio:auto;padding:80px var(--m)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="mark" id="home" aria-label="bēyn, back to start">bēyn</a>
+  <nav class="filter" aria-label="Disciplines">
+    <button data-c="identity" title="Show identity work">Identity</button>
+    <button data-c="space" title="Show space work">/Space</button>
+    <button data-c="object" title="Show object work">/Object</button>
+  </nav>
+</header>
+
+<main class="book" id="book" tabindex="0" aria-label="Work"></main>
+
+<footer>
+  <div class="now"><b id="nowName">bēyn</b><span id="nowPage">01/01</span></div>
+  <div class="nav"><button id="prev" aria-label="Previous page">←</button><button id="next" aria-label="Next page">→</button><a href="#" id="toEarlier">Earlier work</a><a href="#" id="toEnd">Contact</a></div>
+</footer>
+
+<script>
+const DEV = {"lap": "img/dev_laptop.webp", "site": "img/dev_site.webp", "phone": "img/dev_phone.webp", "apps": ["img/dev_app1.webp", "img/dev_app2.webp", "img/dev_app3.webp", "img/dev_app4.webp", "img/dev_app5.webp", "img/dev_app6.webp", "img/dev_app7.webp"]};
+const IMG = {"d_kitchen": {"w": 1486, "h": 1400, "src": "img/d_kitchen.webp"}, "d_living": {"w": 1034, "h": 1400, "src": "img/d_living.webp"}, "d_island": {"w": 709, "h": 1000, "src": "img/d_island.webp"}, "d_bed": {"w": 1034, "h": 1400, "src": "img/d_bed.webp"}, "d_wardrobe": {"w": 747, "h": 1000, "src": "img/d_wardrobe.webp"}, "d_bath": {"w": 1045, "h": 1400, "src": "img/d_bath.webp"}, "d_basin": {"w": 747, "h": 1000, "src": "img/d_basin.webp"}, "h_ext": {"w": 1400, "h": 1400, "src": "img/h_ext.webp"}, "h_chair": {"w": 1305, "h": 1400, "src": "img/h_chair.webp"}, "h_bedcol": {"w": 669, "h": 1000, "src": "img/h_bedcol.webp"}, "h_glass": {"w": 1059, "h": 1400, "src": "img/h_glass.webp"}, "h_living": {"w": 2508, "h": 1400, "src": "img/h_living.webp"}, "h_kitchen": {"w": 672, "h": 1000, "src": "img/h_kitchen.webp"}, "p_main": {"w": 1480, "h": 1400, "src": "img/p_main.webp"}, "p_woman": {"w": 1035, "h": 1400, "src": "img/p_woman.webp"}, "p_canopy": {"w": 702, "h": 1000, "src": "img/p_canopy.webp"}, "p_paving": {"w": 619, "h": 1000, "src": "img/p_paving.webp"}, "p_planter": {"w": 667, "h": 1000, "src": "img/p_planter.webp"}, "p_lamp": {"w": 594, "h": 1000, "src": "img/p_lamp.webp"}, "p_wide": {"w": 2059, "h": 1400, "src": "img/p_wide.webp"}, "p_market": {"w": 2059, "h": 1400, "src": "img/p_market.webp"}, "p2_court": {"w": 1035, "h": 1400, "src": "img/p2_court.webp"}, "p2_glass": {"w": 1034, "h": 1400, "src": "img/p2_glass.webp"}, "p2_bench": {"w": 667, "h": 1000, "src": "img/p2_bench.webp"}, "p2_lamp": {"w": 663, "h": 1000, "src": "img/p2_lamp.webp"}, "p2_seat": {"w": 1839, "h": 1379, "src": "img/p2_seat.webp"}, "q_front": {"w": 1485, "h": 1400, "src": "img/q_front.webp"}, "q_street": {"w": 1980, "h": 1400, "src": "img/q_street.webp"}, "q_inside": {"w": 1980, "h": 1400, "src": "img/q_inside.webp"}, "h_plan": {"w": 848, "h": 1200, "src": "img/h_plan.webp"}, "p_site": {"w": 1336, "h": 1948, "src": "img/p_site.webp"}, "p_plot2": {"w": 1267, "h": 1792, "src": "img/p_plot2.webp"}, "q_plan": {"w": 1294, "h": 1772, "src": "img/q_plan.webp"}, "sr_card": {"w": 1120, "h": 1400, "src": "img/sr_card.webp"}, "sr_back": {"w": 1120, "h": 1400, "src": "img/sr_back.webp"}, "sr_side": {"w": 1120, "h": 1400, "src": "img/sr_side.webp"}, "sr_pin": {"w": 1120, "h": 1400, "src": "img/sr_pin.webp"}, "sr_pinback": {"w": 1120, "h": 1400, "src": "img/sr_pinback.webp"}, "e_eas_hero": {"w": 1385, "h": 1300, "src": "img/e_eas_hero.webp"}, "e_eas_site": {"w": 1338, "h": 1300, "src": "img/e_eas_site.webp"}, "e_eas_r1": {"w": 1538, "h": 1100, "src": "img/e_eas_r1.webp"}, "e_eas_r2": {"w": 1584, "h": 1100, "src": "img/e_eas_r2.webp"}, "e_eas_r3": {"w": 1375, "h": 1300, "src": "img/e_eas_r3.webp"}, "e_neu_hero": {"w": 1386, "h": 1300, "src": "img/e_neu_hero.webp"}, "e_neu_r2": {"w": 1227, "h": 1300, "src": "img/e_neu_r2.webp"}, "e_neu_plan": {"w": 958, "h": 1500, "src": "img/e_neu_plan.webp"}, "e_neu_facade": {"w": 867, "h": 1500, "src": "img/e_neu_facade.webp"}, "e_krm_hero": {"w": 1385, "h": 1300, "src": "img/e_krm_hero.webp"}, "e_krm_r2": {"w": 1386, "h": 1300, "src": "img/e_krm_r2.webp"}, "e_krm_plan": {"w": 1283, "h": 1038, "src": "img/e_krm_plan.webp"}, "e_krm_m1": {"w": 1268, "h": 900, "src": "img/e_krm_m1.webp"}, "e_krm_m2": {"w": 1293, "h": 900, "src": "img/e_krm_m2.webp"}, "e_sto_hero": {"w": 1386, "h": 1300, "src": "img/e_sto_hero.webp"}, "e_sto_r2": {"w": 1230, "h": 1300, "src": "img/e_sto_r2.webp"}, "e_sto_site": {"w": 1588, "h": 1133, "src": "img/e_sto_site.webp"}, "e_sto_i1": {"w": 1557, "h": 1100, "src": "img/e_sto_i1.webp"}, "e_sto_i2": {"w": 1570, "h": 1100, "src": "img/e_sto_i2.webp"}, "e_hfn_hero": {"w": 1386, "h": 1300, "src": "img/e_hfn_hero.webp"}, "e_hfn_r2": {"w": 1389, "h": 1300, "src": "img/e_hfn_r2.webp"}, "e_hfn_site": {"w": 1327, "h": 1500, "src": "img/e_hfn_site.webp"}, "e_hfn_plan": {"w": 908, "h": 1500, "src": "img/e_hfn_plan.webp"}, "e_kev_hero": {"w": 1389, "h": 1300, "src": "img/e_kev_hero.webp"}, "e_kev_r2": {"w": 1843, "h": 1300, "src": "img/e_kev_r2.webp"}, "e_kev_site": {"w": 761, "h": 740, "src": "img/e_kev_site.webp"}, "e_tul_hero": {"w": 1385, "h": 1300, "src": "img/e_tul_hero.webp"}, "e_tul_r2": {"w": 919, "h": 1300, "src": "img/e_tul_r2.webp"}, "e_tul_plan": {"w": 776, "h": 1400, "src": "img/e_tul_plan.webp"}, "e_wur_hero": {"w": 1599, "h": 1300, "src": "img/e_wur_hero.webp"}, "e_wur_r2": {"w": 916, "h": 1300, "src": "img/e_wur_r2.webp"}, "e_wur_plan": {"w": 1342, "h": 1500, "src": "img/e_wur_plan.webp"}, "e_ros_hero": {"w": 1386, "h": 1300, "src": "img/e_ros_hero.webp"}, "e_ros_r2": {"w": 1229, "h": 1300, "src": "img/e_ros_r2.webp"}, "e_ros_plan": {"w": 726, "h": 1500, "src": "img/e_ros_plan.webp"}, "v_hero": {"w": 1672, "h": 941, "src": "img/v_hero.webp"}, "v_g1": {"w": 1599, "h": 900, "src": "img/v_g1.webp"}, "v_g2": {"w": 1599, "h": 900, "src": "img/v_g2.webp"}, "v_vial": {"w": 1040, "h": 1300, "src": "img/v_vial.webp"}};
+
+/* Each project: category, opening text page, then its pages (in portfolio order). */
+const PROJECTS = [
+  {name:"Dubai Residence", c:"space",
+   text:{t:"Dubai Residence", loc:"Dubai, UAE", meta:[["Client","Private owner"],["Year","2025"],["Project type","Residential"]], body:[
+    "Conceived as a refined exploration of minimal luxury through material harmony, this apartment transforms a conventional open-plan layout into a carefully orchestrated spatial experience. The design dissolves the boundaries between kitchen, lounge, bedroom, and bathroom, establishing a unified interior language defined by proportion, tactility, and atmospheric precision. Rather than relying on decorative excess, the project builds its identity through the calibrated interaction of surfaces, light, and geometry. Soft grey plaster walls and matte finishes create a calm architectural canvas, allowing richer materials, terracotta tiles, brushed metals, natural oak, stone, and textured fabrics to introduce warmth, depth, and character.",
+    "Contrast operates as a central design tool: glossy and matte finishes interact subtly, cool neutrals are balanced by earthy undertones, and sculptural volumes are offset by floating, visually light elements. Chevron-patterned wooden flooring runs continuously through the apartment, grounding the composition and reinforcing spatial flow. Carefully curated furniture pieces, abstract artworks, and custom lighting elements contribute to a layered yet restrained environment that feels intentional without appearing staged.",
+    "Natural daylight plays a decisive role in shaping the experience of the interior. Metallic pendants, polished tiles, and reflective details capture and diffuse light, creating shifting gradients and gentle tonal variations throughout the day. Integrated lighting strategies further emphasise texture and depth after sunset, ensuring continuity of atmosphere from morning to evening. The result is an apartment defined by clarity, balance, and tactile richness a contemporary interior where minimalism is not austerity, but a deliberate expression of crafted elegance and quiet sophistication."]},
+   pages:[["img","d_kitchen"],["TEXT"],["img","d_living"],["inset","d_island"],["img","d_bed"],["inset","d_wardrobe"],["img","d_bath"],["inset","d_basin"]]},
+  {name:"Haus R", c:"space",
+   text:{t:"Haus R", loc:"Riga, Latvia", meta:[["Client","Private owner"],["Year","2024"],["Project type","Residential"]], body:[
+    "Nestled on the outskirts of Riga, Latvia, this single-story concrete house blends seamlessly with its natural surroundings. Its minimalistic design takes inspiration from the simplicity of a frame house, reimagined in raw concrete. The clean, angular lines of the structure harmonize with the surrounding landscape, evoking a sense of calm and permanence. The house’s most striking feature is its fully glazed back façade, offering an uninterrupted view of the serene forest and meadows beyond. This expansive wall of glass dissolves the boundary between indoors and outdoors, flooding the interior with natural light and framing the beauty of the changing seasons.",
+    "The layout of the house is a testament to simplicity and functionality. Its open-plan concept emphasizes spatial fluidity, with no unnecessary walls interrupting the flow. At the heart of the home lies a compact, central core that houses the more private and functional areas: a toilet, storage room, and a small workspace. This central volume is strategically designed to free up the rest of the space for communal living, while its placement ensures easy access from any part of the home. Surrounding the core, the open living, dining, and kitchen areas create a versatile and airy environment, perfect for both solitude and social gatherings.",
+    "The material palette of the house reflects its minimalist ethos. The concrete structure, left exposed both inside and out, exudes a sense of modernity and robustness, while its neutral tone complements the surrounding greenery. The interior features understated furnishings that enhance the house’s clean lines and focus attention on the stunning natural views. This harmonious blend of design, functionality, and connection to nature makes the house a modern sanctuary on the periphery of Riga."]},
+   pages:[["img","h_ext"],["TEXT"],["plan","h_plan","Ground Floor Plan"],["img","h_chair"],["inset","h_bedcol"],["img","h_glass"],["img","h_living"],["inset","h_kitchen"]]},
+  {name:"Pearling Path", c:"space",
+   text:{t:"Pearling Path", loc:"Muharraq, Bahrain", meta:[["Client","Ministry of Culture"],["Year","2026"],["Project type","Public realm interventions"]], body:[
+    "The project continues the logic of pocket public space interventions along the Pearling Path by creating a new sequence of connected urban moments across Plots 1 and 2. The built mass placed at the corner of Plot 2 helps define the edge of the intervention, strengthens the spatial presence of Plot 1 as the main public foreground, and increases the value and visibility of the investment building through its prominent exposure to the main path. The project is conceived as a sequence of visually connected zones that remain in dialogue with one another, linking Plot 1, Plot 2, the existing public space, and Fakhro House. This relationship is reinforced in Plot 2 through the transparent ground floor of the investment building, allowing views to pass through the site and maintaining a continuous visual connection across the different parts of the intervention.",
+    "The project is structured through a clear relationship between open and enclosed zones across both plots. Plot 1 brings together movement, buffering, and functional occupation within a flexible public framework, while Plot 2 combines the enclosed functions of the Majlis and investment building with a more open landscape setting. Together, these spatial layers create a balanced interplay between pedestrian use, built form, and adaptable public space.",
+    "The intervention brings the parking area into a unified spatial language through continuous warm-red pigmented monolithic surfaces, moveable concrete plinths with integrated seating and planting, and multifunctional vertical elements that act as a distinctive new landmark across the Pearling Path."]},
+   pages:[["img","p_main"],["TEXT"],["img","p_woman"],["grid",["p_canopy","p_paving","p_planter","p_lamp"]],["img","p_wide"],["img","p_market"],["bigplan","p_site","Site Plan"],["img","p2_court"],["bigplan","p_plot2","Plot 2, Ground Floor Plan"],["img","p2_glass"],["grid",["p2_bench","p2_lamp","p2_seat*"]]]},
+  {name:"Qudrah Fitness", c:"space",
+   text:{t:"Qudrah Fitness Gym Pod", loc:"Dubai, UAE", meta:[["Client","Qudrah Fitness"],["Year","2023"],["Project type","Commercial"]], body:[
+    "A compact, modular fitness pavilion designed for outdoor urban settings in Jumeirah II, Dubai, this project reinterprets the shipping container as a high-performance wellness space tailored to hot-climate conditions. Conceived as a flexible and self-contained unit, the design integrates smart access systems, carefully calibrated lighting and acoustics, and adaptable interior layouts that support a range of training scenarios, including mirror-based workouts, Pilates, and functional fitness. Full-height glazing and operable shading elements create a strong visual and physical connection between interior and exterior, while a shaded timber deck extends the training experience into the surrounding public realm and encourages informal use beyond the enclosed space.",
+    "Environmental performance and user comfort were key drivers throughout the design process. The pavilion incorporates passive and active climate-responsive strategies, including solar panels to offset operational energy use, high-performance thermal insulation, double glazing with solar protection films, operable shutter systems, and foldable sunshades to reduce heat gain. Mechanical systems are carefully integrated to maintain a clean interior expression, while a restrained palette of robust materials, combining timber, metal, and glass, ensures durability, ease of maintenance, and a distinct contemporary identity. Designed as a replicable and scalable prototype, the pavilion offers a versatile solution for activating underutilized urban spaces with compact, high-quality fitness infrastructure."]},
+   pages:[["img","q_front"],["TEXT"],["bigplan","q_plan","Floor Plan"],["img","q_street"],["img","q_inside"]]},
+  {name:"Valen", c:"identity",
+   text:{t:"Valen", loc:"Brand, website and app", meta:[["Client","Valen"],["Year","2026"],["Project type","Identity"],["Scope","Brand identity, art direction, packaging, website, app"]], body:[
+    "Valen is a rejuvenation house built on peptides. bēyn designed the complete identity, from the brand itself to every touchpoint: wordmark and visual language, art direction and imagery, vial labels, the website and the companion app.",
+    "A quiet, editorial system in warm neutrals lets the photography carry the brand: people, light and movement rather than products. The same restraint runs through the site’s nine worlds and the app’s dose log, schedule and library.",
+    "Live at <a href=\"https://valenyouth.com\" target=\"_blank\" rel=\"noopener\">valenyouth.com</a>"]},
+   pages:[["img","v_hero"],["TEXT"],["laptop","valenyouth.com"],["phone","Valen app"],["grid",["v_g1*","v_g2*"]],["img","v_vial"]]},
+  {name:"bēyn", c:"identity",
+   text:{t:"bēyn", loc:"Berlin, Germany / Cairo, Egypt", meta:[["Client","bēyn"],["Year","2026"],["Project type","Identity"]], body:[
+    "The studio’s own identity, built from a single gesture: the line over the ē. It becomes the slash between cities and disciplines, the separator on every card and drawing, and a signature engraved into furniture.",
+    "One condensed typeface, black on white, and nothing else. Colour comes only from the work."]},
+   pages:[["ident"],["TEXT"]]},
+  {name:"Special Request", c:"object",
+   text:{t:"bēyn × Special Request", loc:"Objects, collaboration", meta:[["Collaboration","Special Request"],["Year","2025"],["Project type","Objects"]], body:[
+    "Two objects co-designed by bēyn with Special Request. Each piece is handmade in small numbers; irregularities and raw finishes are left visible as traces of the making and of the material itself.",
+    "Key Flight Pin<br>925 silver, polished and textured finish, double pin backing.",
+    "2 Slot Metal Card Holder<br>Copper base with a nickel-chrome plated finish. Two card slots, a raised KEY logo on the front and Special Request engraved on the back.",
+    "Available through <a href=\"https://special-request.com\" target=\"_blank\" rel=\"noopener\">special-request.com</a>"]},
+   pages:[["inset","sr_card","2 Slot Metal Card Holder"],["TEXT"],["inset","sr_back","Back"],["inset","sr_side","Profile"],["inset","sr_pin","Key Flight Pin"],["inset","sr_pinback","Back"]]},
+  {name:"Atelier Objects", c:"object",
+   text:{t:"Atelier Objects", loc:"Zamalek, Cairo", meta:[["Client","bēyn"],["Year","2026/2027"],["Project type","Furniture"]], body:[
+    "The first objects are designed for the studio itself: a desk, a table, shelving. Built in metal, wood and glass with makers in Cairo, lived with in the atelier, then published as unique pieces and small editions.",
+    "Images to follow."]},
+   pages:[["TEXT"],["empty","Object/<br>first pieces 2027"]]}
+];
+
+const EARLIER = [{"name": "Rockefellerstraße", "c": "earlier", "text": {"t": "Rockefeller&shy;straße", "loc": "Former US Army settlement, Munich, Germany", "meta": [["Office", "A Kind of Space, BIOS Atelier"], ["Year", "2025"], ["Project type", "Residential"], ["Role", "Urban concept and morphology, density and massing strategy, façade modulation, 3D modelling, visualisation coordination"], ["Team", "Omar Elfadaly, Christoph Felger, Mio Ito, Mojan Kavosh, Finlay McGregor, Arina Yanovych"]], "body": ["For the Bundesamt für Immobilienaufgaben (BImA), together with BIOS ATELIER and Drees & Sommer, the proposal envisions the transformation of a former US Army housing estate into a climate-resilient and future-ready neighbourhood. Building on existing footprints, orientations, and landscape patterns, new L-shaped buildings and linear replacement blocks form an open, comb-like structure with green courtyards, permeable pathways, and a balanced urban density. Three strategically placed high points create clear orientation and new addresses, embedded within a continuous landscape system that connects the Panzerwiese with the neighbourhood and surrounding parks.", "Preserved trees, complemented by new planting, green roofs, and integrated water management, establish a robust sponge-city strategy that enhances cooling, water retention, and biodiversity. In the northern sub-area, a fully developed architectural scheme provides efficient building depths, a diverse mix of dwelling types, and flexible layouts accessed via open galleries, supported by integrated mobility concepts and largely car-free open spaces.", "Low-carbon energy systems and high environmental standards underpin everyday life while delivering urgently needed affordable housing in Munich. The project comprises approximately 1,500 homes, along with childcare facilities, local amenities, and shared spaces, balancing continuity with transformation."]}, "pages": [["img", "e_eas_hero"], ["TEXT"], ["bigplan", "e_eas_site", "Site Plan"], ["img", "e_eas_r1"], ["img", "e_eas_r2"], ["img", "e_eas_r3"]]}, {"name": "Neufreimann", "c": "earlier", "text": {"t": "Neufreimann St. Residential Block", "loc": "Munich, Germany", "meta": [["Office", "Studio M3"], ["Year", "2024"], ["Project type", "Residential"], ["Role", "Architectural design, massing strategy, façade modulation and rhythm, 3D modelling, visualisation coordination"], ["Team", "Omar Elfadaly, Agnes Helming, Marina Rondini, Maximilian Müller, Christoph Michael"]], "body": ["The design of the building creates a human scale at multiple levels, subtly dividing the large volume of the urban block into smaller, more manageable sections. These divisions are expressed through varying heights and recessed joints, which help to form distinct, house-like units. This thoughtful articulation results in a cohesive structure that enhances both the legibility and approachability of the building. The concept of approachability extends to the façade design, which is divided into three distinct layers.", "The outermost layer is the structural grid, which forms the building’s primary framework. The second layer is a slightly recessed thermal façade skin, composed of a mix of windows and opaque panels. The high level of detail and the thoughtful arrangement of these elements create delicate shadows, producing a filigree effect that offers a dynamic contrast to the solid grid beneath.", "The third layer consists of the exterior spaces integrated into the façade, such as arcades and loggias. These are set back from the outer urban façades, adding a further dimension of depth and three-dimensionality to the overall appearance of the building. Together, these layers create a rich, textured surface that enhances the building’s connection to its surroundings while maintaining a sense of harmony and balance."]}, "pages": [["img", "e_neu_hero"], ["TEXT"], ["img", "e_neu_r2"], ["bigplan", "e_neu_plan", "Typical Floor Plans"], ["bigplan", "e_neu_facade", "Detailed Elevation"]]}, {"name": "Living at the Park", "c": "earlier", "text": {"t": "Living at the Park", "loc": "Krampnitz, Potsdam, Germany", "meta": [["Office", "Studio M3"], ["Year", "2024"], ["Project type", "Residential"], ["Role", "Concept design, massing, façade design, detail design (concept level), material strategy, visualisation coordination"], ["Team", "Omar Elfadaly, Agnes Helming, Marina Rondini, Maximilian Müller, Christoph Michael"]], "body": ["The development site marks the beginning of the new building sequence along the main access spine, Schwedische Allee, and directly borders the centrally located park to the north. The design responds to and draws strength from these two defining elements of the Krampnitz masterplan. The required commercial use is arranged as a self-contained building fronting Schwedische Allee, acting as a mediator between the planned neighborhood parking structure and the residential areas. The vertical subdivision into three buildings, defined by their respective programs, contributes to a diverse and urban presence within the public realm.", "The guiding concept, “Living by the Park,” is expressed through the orientation of the apartments toward park views. The differentiated building volumes form a courtyard that establishes connections to both the urban context and the park landscape, embodying the site’s role as an interface between city and green space. Clear circulation routes and economically efficient building depths allow for a rational and effective escape strategy via external ladder access.", "Further articulation of the building volumes at the façade level creates sheltered, high-quality private outdoor spaces for the apartments while breaking down the overall mass to a human scale, enhancing the approachability of the residential buildings. As defined in the masterplan, the project reads as a clearly structured block, accessed from the perimeter, resulting in a legible and intuitive address within the urban fabric."]}, "pages": [["img", "e_krm_hero"], ["TEXT"], ["img", "e_krm_r2"], ["bigplan", "e_krm_plan", "Typical Floor Plan"], ["grid", ["e_krm_m1*", "e_krm_m2*"]]]}, {"name": "Living at River Würm", "c": "earlier", "text": {"t": "Living at River Würm", "loc": "Stockdorf, Germany", "meta": [["Office", "MLA+"], ["Year", "2023"], ["Project type", "Mixed-use"], ["Role", "Competition design lead, urban morphology and block structure, façade modulation, spatial layouts and floor plans, 3D modelling, visualisation coordination"], ["Team", "Omar Elfadaly, Julia Streletzki, Yifan Su, Maximilian Müller, Christoph Michael"]], "body": ["The Würm river acts as a strong connecting element and becomes the backbone of the newly built and developed areas. The design is based on the interlocking, intensification and mediation between these two atmospheric focal points: 1. landscape (riverside area, greenery, with strong vegetation and intensive reference to water 2. urban (with high density, spatial proximity and variety of uses) These two atmospheric leitmotifs are interlinked and interrelated along the development. The result is a field of tension between moderate urbanity and a naturally shaped landscape. the planned development opens up towards the banks of the Würm - building mass is concentrated along Gautinger Strasse, which on the one hand has a space-creating effect and at the same time forms a (noise) protective edge along the street.", "This edge is interrupted by several entrances to the neighbourhood and passageways. The result is an exciting interplay between a dense edge and a high degree of openness with an inviting, approachable expression. The increasing dissolution and loosening of the buildings towards the Würm creates the maximum interlocking of building mass with the landscape.", "The commercial buildings are based on a construction grid that allows a high degree of flexibility in terms of layout and use. The central core zone is used for supply and access. The energy concept and the design of the façade allow for ventilation, heating and cooling without the use of air conditioning.The differentiated height development along Gautinger Strasse creates attractive outdoor areas in the commercial buildings, which are suitable for recreation and mobile working with a view of the Würm."]}, "pages": [["img", "e_sto_hero"], ["TEXT"], ["img", "e_sto_r2"], ["bigplan", "e_sto_site", "Site Plan"], ["img", "e_sto_i1"], ["img", "e_sto_i2"]]}, {"name": "Hafenhöfe", "c": "earlier", "text": {"t": "Hafenhöfe", "loc": "Berlin, Germany", "meta": [["Office", "MLA+"], ["Year", "2023"], ["Project type", "Residential"], ["Role", "Design vision and narrative, architectural design, massing strategy, façade modulation and rhythm, 3D modelling, rendering"], ["Team", "Omar Elfadaly, Agnes Helming, Marina Rondini, Maximilian Müller, Christoph Michael"]], "body": ["The proposed design responds to the surrounding urban fabric and spatial structure across multiple scales. Along Köthener Straße and Hafenplatz, the building volumes define a clear and confident urban edge, completing the block formed by Köthener, Dessauer, and Bernburger Straße. Through their positioning and graduated height development, the new volumes establish a strong orientation toward Hafenplatz and Mendelssohn-Bartholdy Park, while mediating between the eastern urban grain along Köthener Straße and the WoHo residential tower on Schöneberger Straße.", "Strategic setbacks and openings along the site boundaries create urban-scale transitions, ensuring permeability, visual connections, and spatial openness. Hafenplatz is reinforced as the primary point of arrival, while a smaller forecourt at the corner of Köthener and Bernburger Straße provides a complementary space and strengthens connections toward Potsdamer and Leipziger Platz. Building on existing conditions, the design completes and reinforces the internal block structure. The biotope courtyard is framed by two new spatial edges, integrating it more clearly into the overall composition.", "The project further develops the Berlin courtyard typology through five north–south-oriented, rhythmically staggered volumes that form a sequence of clearly defined courtyards responding to both internal dynamics and the surrounding city. Four courtyard buildings are complemented by a freestanding vertical accent at the northwestern edge of Mendelssohn-Bartholdy Park, marking the U-Bahn entrance and anchoring the ensemble within the broader urban context."]}, "pages": [["img", "e_hfn_hero"], ["TEXT"], ["img", "e_hfn_r2"], ["bigplan", "e_hfn_site", "Site Plan"], ["bigplan", "e_hfn_plan", "Typical Floor Plan"]]}, {"name": "Museum Kevadia", "c": "earlier", "text": {"t": "Museum Kevadia", "loc": "Gujarat, India", "meta": [["Office", "Blocher Partners"], ["Year", "2022"], ["Project type", "Cultural"], ["Role", "Design vision and narrative, architectural design, massing strategy, façade design, 3D modelling, rendering"], ["Team", "Omar Elfadaly, Wiebke Ahues, Jana Bolten, Gordan Vitevski"]], "body": ["The Museum of Royal Kingdoms is conceived as a strong architectural landmark, defined by a striking sculptural silhouette that is visible from afar and anchors the cultural precinct within the landscape. Its robust composition of rammed earth and brickwork draws on local material traditions, giving the building a sense of permanence and tactility while responding sensitively to climate and context. Elevated above the ground, a generous visitor platform links the museum to the Gujarat Vandana Museum opposite, establishing a shared public realm that frames views across the site and choreographs movement between the two institutions.", "The Gujarat Vandana Museum is distinguished by an expressive roof formed by large, flowing concrete shells that hover above transparent façades, creating shaded, light-filled interior and exterior spaces. Together, the two museums are embedded within a carefully designed sequence of plazas, terraces, and landscaped paths that connect architecture, topography, and water, encouraging gathering, pause, and exploration.", "Integrated sustainable strategies—such as solar energy generation, passive shading, natural ventilation, and groundwater cooling—ensure a climate-responsive and resource-efficient design, where cultural representation, environmental performance, and visitor experience are seamlessly combined."]}, "pages": [["img", "e_kev_hero"], ["TEXT"], ["img", "e_kev_r2"], ["bigplan", "e_kev_site", "Site Plan"]]}, {"name": "Tullastrasse", "c": "earlier", "text": {"t": "Tullastrasse", "loc": "Wörth am Rhein, Germany", "meta": [["Office", "Blocher Partners"], ["Year", "2021"], ["Project type", "Residential"], ["Role", "Concept design, massing, façade design, detail design, material strategy, rendering and atmosphere design"], ["Team", "Omar Elfadaly, Wiebke Ahues, Rowaa Ibrahim, Klemens Sitzmann"]], "body": ["The proposed development establishes a forward-looking urban transition between the detached housing along Tullastraße and the multi-storey residential buildings on Hermann-Quack-Straße. A vibrant public square with retail uses and a café in the north-west anchors the project and lends it a distinctly urban character. Softly articulated building volumes with flowing proportions and rounded edges shape intuitive, permeable pathways and create an inviting living environment embedded in greenery for all generations.", "The ensemble acts as a mediator between the surrounding districts, forming a shared place for encounter, exchange, and everyday life. Two transverse connections and a continuous longitudinal axis ensure high permeability, seamlessly integrating the new quarter into the adjacent neighbourhoods and strengthening existing spatial relationships. All residential units are fully barrier-free, offering age-appropriate and family-friendly living conditions throughout.", "Interior and exterior spaces are closely interwoven, with the landscape design echoing the gentle formal language of the architecture. A coherent material and design concept reinforces the project’s identity and underlines its sustainable ambition, giving the development a presence that extends beyond the local context. Subtle formal accents—such as rounded transitions between building volumes—create a harmonious dialogue between architecture and the softly modelled landscape."]}, "pages": [["img", "e_tul_hero"], ["TEXT"], ["img", "e_tul_r2"], ["bigplan", "e_tul_plan", "Typical Floor Plan"]]}, {"name": "District Administration Würzburg", "c": "earlier", "text": {"t": "The Future District Administration", "loc": "Würzburg, Germany", "meta": [["Office", "Blocher Partners"], ["Year", "2021"], ["Project type", "Office building"], ["Role", "Architectural design, massing strategy, façade design"], ["Team", "Omar Elfadaly, Jana Bolten, Gordan Vitevski, Wiebke Ahues"]], "body": ["The extension for the district administration office and its spatial configuration are conceived as an architectural dialogue, where four interlocking blocks, characterised by aligned projections and recesses, delicately integrate with the surrounding urban context. This meticulous structuring not only respects the historical and contemporary building fabric but also orchestrates a cohesive and inviting campus atmosphere. Balancing modernity with familiarity, the new building's urban scale enhances legibility within the block, resulting in a harmonious architectural composition.", "Central to this design is the basement-level entrance to the district administration office, offering a prestigious and barrier-free double-entry route for visitors, seamlessly connecting past and future access routes. Anchoring this ensemble is the elevated entrance hall, conceived as a pavilion nestled between existing and new structures, serving as a pivotal hub for administrative activities and visitor interactions.", "Emphasising inclusivity, the design prioritises barrier-free access across all floors, ensuring seamless navigation and connectivity within the administrative complex. The campus is undergoing a transformation to accommodate diverse spaces for both citizens and employees, featuring protected outdoor areas ideal for work, leisure, and strolling along the newly designed urban pathway."]}, "pages": [["img", "e_wur_hero"], ["TEXT"], ["img", "e_wur_r2"], ["bigplan", "e_wur_plan", "Ground Floor Plan"]]}, {"name": "Rose Headquarter", "c": "earlier", "text": {"t": "Rose Headquarter", "loc": "Bocholt, Germany", "meta": [["Office", "Blocher Partners"], ["Year", "2020"], ["Project type", "Office building"], ["Role", "Architectural concept development, volumetric design, façade design, rendering and atmosphere design"], ["Team", "Omar Elfadaly, Relana Hense"]], "body": ["The proposal for the ROSE Bikes headquarters extension in Bocholt is conceived as a seamless continuation of the brand’s flagship campus, where architecture, landscape, and movement merge into a single spatial idea. Set along the Bocholter Aa, the building emerges from the riverside landscape as a gently rising, green topography: a planted roofscape ramps up from the water, becomes publicly accessible, and flows directly into the upper levels of the building, blurring the boundary between ground and architecture. Beneath this inhabitable landscape, flexible workspaces, workshops, and shared amenities are organised around generous courtyards and transparent façades, reinforcing openness, collaboration, and a strong connection to nature.", "The sculpted concrete structure and warm interior glazing give the project a calm yet expressive identity, while the green roof enhances biodiversity, microclimate, and sustainability. As an extension, the project does not compete with the existing flagship but complements it, strengthening ROSE Bikes’ identity by translating values of innovation, performance, and closeness to nature into a distinctive, landscape-driven workplace."]}, "pages": [["img", "e_ros_hero"], ["TEXT"], ["img", "e_ros_r2"], ["bigplan", "e_ros_plan", "Typical Floor Plans"]]}];
+const EARLIER_INTRO = {t:"Earlier work", loc:"With other offices, 2020–2025", meta:[["Offices","Blocher Partners, MLA+, Studio M3, A Kind of Space, BIOS Atelier"],["Projects","Germany, India"]], body:[
+  "A selection of projects Omar Elfadaly designed as an architect within teams at other offices, from competitions to built proposals: housing, workplaces and cultural buildings.",
+  "The projects below were designed within those teams. Office, year, team and his role are credited on each project."]};
+
+const ABOUT = {t:"Between", loc:"Berlin/Cairo", meta:[["Practice","Identity/Space/Object"],["Studios","Berlin/Cairo"],["Founded","2026"]], body:[
+  "bēyn, from the Arabic بين, between, is a multidisciplinary design practice working across identity, space and object.",
+  "Shaped by Egyptian roots and an upbringing in Cairo, alongside years of professional and personal life in Berlin, the studio moves between two cities, between disciplines and between scales: from a visual identity to a house, from an interior to the objects you touch."]};
+
+/* ---------- builders ---------- */
+const lock = (s="") => `<span class="lock" ${s}><span class="w">bēyn</span><span class="st"><span>Identity</span><span>/Space</span><span>/Object</span></span></span>`;
+const textPage = d => `<section class="p text"><h2${d.t.startsWith("bēyn")?' class="lc"':""}>${d.t}</h2><p class="loc">${d.loc}</p>
+  <div class="meta">${d.meta.map(([k,v])=>`<div>${k}<span class="g">__</span>${v}</div>`).join("")}</div>${d.body.map(b=>`<p class="b">${b}</p>`).join("")}</section>`;
+function page(pg, proj){
+  const [kind,key,cap] = pg;
+  if(kind==="TEXT") return textPage(proj.text);
+  if(kind==="img"){const i=IMG[key];return `<figure class="p img" style="aspect-ratio:${i.w}/${i.h}"><img src="${i.src}" loading="lazy" decoding="async" alt="${proj.name}"></figure>`}
+  if(kind==="inset") return `<figure class="p inset"><img src="${IMG[key].src}" loading="lazy" decoding="async" alt="${proj.name}, ${cap||"detail"}">${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`;
+  if(kind==="plan") return `<figure class="p inset plan"><img src="${IMG[key].src}" loading="lazy" decoding="async" alt="${proj.name}, ${cap}"><figcaption>${cap}</figcaption></figure>`;
+  if(kind==="bigplan") return `<figure class="p inset plan big"><img src="${IMG[key].src}" loading="lazy" decoding="async" alt="${proj.name}, ${cap}"><figcaption>${cap}</figcaption></figure>`;
+  if(kind==="grid") return `<figure class="p grid">${key.map(k=>{const w=k.endsWith("*"),id=w?k.slice(0,-1):k;return `<img${w?' class="wide"':""} src="${IMG[id].src}" loading="lazy" decoding="async" alt="${proj.name}, detail">`}).join("")}</figure>`;
+  if(kind==="laptop") return `<figure class="p device laptop"><div class="dev"><div class="scr"><img src="${DEV.site}" alt="${proj.name}, website"></div><img class="frame" src="${DEV.lap}" alt=""></div><figcaption>${key||"Website"}</figcaption></figure>`;
+  if(kind==="phone") return `<figure class="p device phone"><div class="dev"><div class="scr"><div class="strip">${DEV.apps.map(s=>`<img src="${s}" alt="">`).join("")}</div></div><img class="frame" src="${DEV.phone}" alt=""></div><figcaption>${key||"App"}</figcaption></figure>`;
+  if(kind==="ident") return `<section class="p ident">${lock()}</section>`;
+  if(kind==="empty") return `<section class="p empty"><p>${key}</p></section>`;
+}
+const book = document.getElementById("book");
+let filter = null, earlier = false;
+const earlierLink = (big, small) => `<section class="p toearlier" data-name="${earlier?"bēyn":"Earlier work"}" role="link" tabindex="0" onclick="setEarlier(${!earlier})"><p class="big">${big}</p><p class="small">${small}</p></section>`;
+
+function build(){
+  let h = `<section class="p cover" data-name="bēyn"><h1>Design studio</h1><p>Berlin/Cairo</p><p id="clock">--:--/--:--</p><span class="hint">scroll →</span></section>`;
+  const list = earlier ? EARLIER : PROJECTS.filter(p=>!filter||p.c===filter);
+  if(earlier) h += textPage(EARLIER_INTRO).replace('class="p text"','class="p text" data-name="Earlier work"');
+  else if(!filter) h += textPage(ABOUT).replace('class="p text"','class="p text" data-name="Studio"');
+  list.forEach(p=>{
+    const pgs=[...p.pages].sort((x,y)=>(y[0]==="TEXT")-(x[0]==="TEXT"));
+    pgs.forEach((pg,k)=>{ h += page(pg,p).replace(/^<(\w+) class="p/,`<$1 data-name="${p.name}" class="p${k===0?" pstart":""}`) });
+  });
+  h += earlier ? earlierLink("← bēyn work","Back to the studio’s own projects: identity, space and object.")
+               : earlierLink("Earlier work →","Projects designed in teams at Blocher Partners, MLA+, Studio M3, A Kind of Space and BIOS Atelier, 2020–2025.");
+  h += `<section class="p end" data-name="Contact"><a class="mail" href="mailto:info@beyn-studio.com">info@beyn-studio.com</a>
+    <div class="cols"><div><b>Berlin/</b>Krossener Straße 3<br>10245 Berlin, Germany<br>tel<span class="g">__</span> +49 179 429 7152</div>
+    <div><b>Cairo/</b>16 Kamal El Tawil Street<br>Zamalek, Cairo, Egypt<br>tel<span class="g">__</span> +20 10 1010 8485</div></div>
+    <div class="foot"><div>${lock('style="--s:40px"')}</div><div class="legal"><a href="impressum.html">Impressum</a>/<a href="privacy.html">Privacy</a></div></div></section>`;
+  book.innerHTML = h; tick(); status();
+}
+
+/* ---------- category filter: the stack in the corner ---------- */
+function turn(){
+  document.querySelectorAll(".filter button").forEach(x=>x.classList.toggle("on",!earlier&&x.dataset.c===filter));
+  document.getElementById("toEarlier").classList.toggle("on",earlier);
+  document.getElementById("toEarlier").textContent = earlier ? "bēyn work" : "Earlier work";
+  book.classList.add("fade");
+  setTimeout(()=>{build(); book.scrollLeft=0; scrollTo(0,0);
+    const first=book.children[1]; if(first && isBook()) book.scrollLeft=first.offsetLeft-40;
+    book.classList.remove("fade")},350);
+}
+function setEarlier(v){ earlier=v; filter=null; turn(); }
+document.getElementById("toEarlier").onclick=e=>{e.preventDefault(); setEarlier(!earlier)};
+document.querySelectorAll(".filter button").forEach(b=>b.addEventListener("click",()=>{
+  if(earlier){ earlier=false; filter=b.dataset.c; turn(); return; }
+  filter = filter===b.dataset.c ? null : b.dataset.c;
+  document.querySelectorAll(".filter button").forEach(x=>x.classList.toggle("on",x.dataset.c===filter));
+  book.classList.add("fade");
+  setTimeout(()=>{build(); book.scrollLeft=0; scrollTo(0,0);
+    const first=book.children[1]; if(first && isBook()) book.scrollLeft=first.offsetLeft-40;
+    book.classList.remove("fade")},350);
+}));
+document.getElementById("home").addEventListener("click",e=>{e.preventDefault();
+  if(earlier){setEarlier(false)} else if(filter){document.querySelector(`.filter button[data-c="${filter}"]`).click()} else {book.scrollTo({left:0,behavior:"smooth"});scrollTo({top:0,behavior:"smooth"})}});
+
+/* ---------- reading: wheel and keys turn the pages sideways ---------- */
+const isBook = () => getComputedStyle(book).position==="fixed";
+book.addEventListener("wheel",e=>{ if(!isBook())return;
+  if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){
+    /* over a text page that is longer than the screen: scroll the text first, then turn the page */
+    const tx=e.target.closest(".text");
+    if(tx && tx.scrollHeight>tx.clientHeight+2){
+      const atEnd = e.deltaY>0 ? tx.scrollTop+tx.clientHeight>=tx.scrollHeight-2 : tx.scrollTop<=0;
+      if(!atEnd) return;
+    }
+    e.preventDefault(); book.scrollLeft += e.deltaY*1.1}},{passive:false});
+/* a soft fade at the foot of text that continues below */
+function textFades(){document.querySelectorAll(".book .text").forEach(t=>{
+  const f=()=>t.classList.toggle("more", isBook() && t.scrollTop+t.clientHeight < t.scrollHeight-4);
+  if(!t.dataset.fade){t.dataset.fade=1; t.addEventListener("scroll",f,{passive:true});} f();});}
+new MutationObserver(textFades).observe(book,{childList:true}); addEventListener("resize",textFades);
+function go(dir){const x=book.scrollLeft+2, ps=[...book.children];
+  let t = dir>0 ? ps.find(p=>p.offsetLeft>x+4) : [...ps].reverse().find(p=>p.offsetLeft<x-4);
+  if(t) book.scrollTo({left:t.offsetLeft-(t===ps[0]?40:0),behavior:"smooth"});}
+document.getElementById("next").onclick=()=>go(1);
+document.getElementById("prev").onclick=()=>go(-1);
+document.getElementById("toEnd").onclick=e=>{e.preventDefault();book.scrollTo({left:book.scrollWidth,behavior:"smooth"})};
+addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+
+/* ---------- footer: where am I ---------- */
+function status(){const ps=[...book.children],mid=book.scrollLeft+innerWidth*.35;
+  let i=ps.findIndex(p=>p.offsetLeft+p.offsetWidth>mid); if(i<0)i=ps.length-1;
+  document.getElementById("nowName").textContent=ps[i].dataset.name||"";
+  document.getElementById("nowPage").textContent=String(i+1).padStart(2,"0")+"/"+String(ps.length).padStart(2,"0");}
+book.addEventListener("scroll",status,{passive:true});
+
+/* ---------- the cover keeps both cities' time ---------- */
+function tick(){const el=document.getElementById("clock");if(!el)return;
+  const f=z=>new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:z}).format(new Date());
+  el.textContent=f("Europe/Berlin")+"/"+f("Africa/Cairo");}
+setInterval(tick,15000);
+build();
+</script>
+</body>
+</html>
